@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html xmlns:th="https://www.thymeleaf.org">
+<head>
+    <title>Error</title>
+    <link rel="stylesheet" th:href="@{/proxy/8080/css/bootstrap.min.css}" />
+</head>
+<body class="p-3 mb-2 bg-light text-dark">
+<div class="container text-center mt-5">
+    <div class="alert alert-danger">
+        <h3>Something went wrong!</h3>
+        <p th:text="${errorMessage}">An unexpected error occurred.</p>
+        <a th:href="@{/home}" class="btn btn-primary mt-3">Go Back Home</a>
+    </div>
+</div>
+</body>
+</html>

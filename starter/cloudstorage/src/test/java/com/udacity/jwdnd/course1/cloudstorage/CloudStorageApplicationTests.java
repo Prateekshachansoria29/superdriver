@@ -49,48 +49,35 @@ class CloudStorageApplicationTests {
 	 * PLEASE DO NOT DELETE THIS method.
 	 * Helper method for Udacity-supplied sanity checks.
 	 **/
-	private void doMockSignUp(String firstName, String lastName, String userName, String password){
-		// Create a dummy account for logging in later.
+	private void doMockSignUp(String firstName, String lastName, String userName, String password) {
+    WebDriverWait webDriverWait = new WebDriverWait(driver, Duration.ofSeconds(5));
 
-		// Visit the sign-up page.
-		WebDriverWait webDriverWait = new WebDriverWait(driver, Duration.ofSeconds(2));
-		driver.get("http://localhost:" + this.port + "/signup");
-		webDriverWait.until(ExpectedConditions.titleContains("Sign Up"));
-		
-		// Fill out credentials
-		webDriverWait.until(ExpectedConditions.visibilityOfElementLocated(By.id("inputFirstName")));
-		WebElement inputFirstName = driver.findElement(By.id("inputFirstName"));
-		inputFirstName.click();
-		inputFirstName.sendKeys(firstName);
+    // Visit the sign-up page
+    driver.get("http://localhost:" + this.port + "/signup");
+    webDriverWait.until(ExpectedConditions.titleContains("Sign Up"));
 
-		webDriverWait.until(ExpectedConditions.visibilityOfElementLocated(By.id("inputLastName")));
-		WebElement inputLastName = driver.findElement(By.id("inputLastName"));
-		inputLastName.click();
-		inputLastName.sendKeys(lastName);
+    // Fill out the signup form
+    webDriverWait.until(ExpectedConditions.visibilityOfElementLocated(By.id("inputFirstName"))).sendKeys(firstName);
+    driver.findElement(By.id("inputLastName")).sendKeys(lastName);
+    driver.findElement(By.id("inputUsername")).sendKeys(userName);
+    driver.findElement(By.id("inputPassword")).sendKeys(password);
 
-		webDriverWait.until(ExpectedConditions.visibilityOfElementLocated(By.id("inputUsername")));
-		WebElement inputUsername = driver.findElement(By.id("inputUsername"));
-		inputUsername.click();
-		inputUsername.sendKeys(userName);
+    // Click the Sign Up button
+    driver.findElement(By.id("buttonSignUp")).click();
 
-		webDriverWait.until(ExpectedConditions.visibilityOfElementLocated(By.id("inputPassword")));
-		WebElement inputPassword = driver.findElement(By.id("inputPassword"));
-		inputPassword.click();
-		inputPassword.sendKeys(password);
+    // ✅ Wait until redirected to login page (with ?signupSuccess=true)
+    webDriverWait.until(ExpectedConditions.urlContains("/login"));
 
-		// Attempt to sign up.
-		webDriverWait.until(ExpectedConditions.visibilityOfElementLocated(By.id("buttonSignUp")));
-		WebElement buttonSignUp = driver.findElement(By.id("buttonSignUp"));
-		buttonSignUp.click();
+    // ✅ Wait until success message becomes visible
+    webDriverWait.until(ExpectedConditions.visibilityOfElementLocated(By.id("success-msg")));
 
-		/* Check that the sign up was successful. 
-		// You may have to modify the element "success-msg" and the sign-up 
-		// success message below depening on the rest of your code.
-		*/
-		Assertions.assertTrue(driver.findElement(By.id("success-msg")).getText().contains("You successfully signed up!"));
-	}
+    // ✅ Assert success message text
+    Assertions.assertTrue(
+            driver.findElement(By.id("success-msg")).getText().contains("You successfully signed up!"),
+            "Signup success message not found!"
+    );
+}
 
-	
 	
 	/**
 	 * PLEASE DO NOT DELETE THIS method.
